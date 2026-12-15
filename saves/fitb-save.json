@@ -20,11 +20,12 @@
     {
       "name": "DC 25",
       "role": "DC",
-      "slot": 3,
+      "slot": 1,
       "prime": false,
       "fragile": false,
       "icona": false,
-      "id": "aa647e2d-9a42-43b7-b957-cc294455978e"
+      "id": "aa647e2d-9a42-43b7-b957-cc294455978e",
+      "ability": "M"
     },
     {
       "name": "CC 10",
@@ -49,9 +50,11 @@
       "role": "DC",
       "slot": 1,
       "prime": false,
-      "fragile": false,
+      "fragile": true,
       "icona": false,
-      "id": "290a3883-9c37-47f6-80ea-bcadcf82be61"
+      "clause": 16,
+      "id": "290a3883-9c37-47f6-80ea-bcadcf82be61",
+      "ability": "T"
     },
     {
       "name": "SP 45",
@@ -63,13 +66,14 @@
       "id": "08dcbc11-c108-45fe-888b-99a156e5a25c"
     },
     {
-      "name": "PC 1",
+      "name": "PC 9",
       "role": "PC",
       "slot": 1,
       "prime": false,
       "fragile": false,
       "icona": false,
-      "id": "c7acbb4b-a089-47d3-ae9d-d5d7ff0c9d25"
+      "id": "c7acbb4b-a089-47d3-ae9d-d5d7ff0c9d25",
+      "ability": "F"
     },
     {
       "name": "P 25",
@@ -78,7 +82,8 @@
       "prime": false,
       "fragile": false,
       "icona": false,
-      "id": "15c84759-dcc8-4c35-8379-68dd62d586c0"
+      "id": "15c84759-dcc8-4c35-8379-68dd62d586c0",
+      "ability": "T"
     },
     {
       "name": "CE 11",
@@ -87,7 +92,9 @@
       "prime": false,
       "fragile": false,
       "icona": false,
-      "id": "865f27ba-ec0e-48a2-aea9-9eceb595e91c"
+      "clause": 12,
+      "id": "865f27ba-ec0e-48a2-aea9-9eceb595e91c",
+      "ability": "F"
     },
     {
       "name": "DE 18",
@@ -114,7 +121,8 @@
       "prime": false,
       "fragile": false,
       "icona": false,
-      "id": "92a823d4-2887-44c4-9396-87acd8fe6570"
+      "id": "92a823d4-2887-44c4-9396-87acd8fe6570",
+      "ability": "F"
     },
     {
       "name": "DE 3",
@@ -122,8 +130,9 @@
       "slot": 1,
       "prime": false,
       "fragile": false,
-      "icona": false,
-      "id": "05d91a65-b21e-4936-98d1-af96abf1cfe9"
+      "icona": true,
+      "id": "05d91a65-b21e-4936-98d1-af96abf1cfe9",
+      "ability": "M"
     },
     {
       "name": "CE 39",
@@ -139,7 +148,7 @@
       "role": "PC",
       "slot": 3,
       "prime": false,
-      "fragile": false,
+      "fragile": true,
       "icona": false,
       "id": "04279cf9-1b85-4632-81a8-53fdcb3b1667"
     },
@@ -157,7 +166,7 @@
       "role": "CE",
       "slot": 3,
       "prime": false,
-      "fragile": false,
+      "fragile": true,
       "icona": false,
       "id": "f36e474c-4192-4156-b039-519e6500719c"
     },
@@ -224,28 +233,39 @@
         "round": 1,
         "home": "milanese-rn",
         "away": "own",
-        "played": false
+        "played": true,
+        "hg": 2,
+        "ag": 0
       },
       {
         "id": "r1m2",
         "round": 1,
         "home": "milanese-na",
         "away": "parmense-gb",
-        "played": false
+        "played": true,
+        "hg": 0,
+        "ag": 0,
+        "roll": 12
       },
       {
         "id": "r1m3",
         "round": 1,
         "home": "torinese-g",
         "away": "partenopea-a",
-        "played": false
+        "played": true,
+        "hg": 0,
+        "ag": 2,
+        "roll": 12
       },
       {
         "id": "r1m4",
         "round": 1,
         "home": "udine-bn",
         "away": "lagunare-av",
-        "played": false
+        "played": true,
+        "hg": 0,
+        "ag": 0,
+        "roll": 11
       },
       {
         "id": "r2m1",
@@ -627,7 +647,80 @@
       "08dcbc11-c108-45fe-888b-99a156e5a25c"
     ]
   },
-  "matches": {},
+  "matches": {
+    "r1m1": {
+      "fixtureId": "r1m1",
+      "round": 1,
+      "opponentId": "milanese-rn",
+      "home": false,
+      "events": [
+        {
+          "playerId": "05d91a65-b21e-4936-98d1-af96abf1cfe9",
+          "code": "C.Gi"
+        },
+        {
+          "playerId": "290a3883-9c37-47f6-80ea-bcadcf82be61",
+          "code": "C.Gi"
+        },
+        {
+          "playerId": "aa647e2d-9a42-43b7-b957-cc294455978e",
+          "code": "C.Gi"
+        },
+        {
+          "playerId": "644ca4f9-9036-475d-8ca7-b5bd0ad6e9a3",
+          "code": "C.Gi"
+        },
+        {
+          "playerId": "865f27ba-ec0e-48a2-aea9-9eceb595e91c",
+          "code": "P.Pr-"
+        },
+        {
+          "playerId": "92a823d4-2887-44c4-9396-87acd8fe6570",
+          "code": "Gol"
+        },
+        {
+          "playerId": "ca239e01-64ff-4466-b1b8-498a1c7a75f9",
+          "code": "C.Ro"
+        },
+        {
+          "playerId": "8968c77a-6b3d-4c04-9c56-6459ecefd86e",
+          "code": "C.Gi"
+        },
+        {
+          "playerId": "c7acbb4b-a089-47d3-ae9d-d5d7ff0c9d25",
+          "code": "Gol"
+        },
+        {
+          "playerId": "08dcbc11-c108-45fe-888b-99a156e5a25c",
+          "code": "Gol"
+        }
+      ],
+      "card": {
+        "segnati": 0,
+        "subiti": 0,
+        "salvati": 0
+      },
+      "cardNote": "",
+      "squilibrio": 0,
+      "modulo": "442",
+      "lineup": [
+        "15c84759-dcc8-4c35-8379-68dd62d586c0",
+        "05d91a65-b21e-4936-98d1-af96abf1cfe9",
+        "290a3883-9c37-47f6-80ea-bcadcf82be61",
+        "aa647e2d-9a42-43b7-b957-cc294455978e",
+        "644ca4f9-9036-475d-8ca7-b5bd0ad6e9a3",
+        "865f27ba-ec0e-48a2-aea9-9eceb595e91c",
+        "92a823d4-2887-44c4-9396-87acd8fe6570",
+        "ca239e01-64ff-4466-b1b8-498a1c7a75f9",
+        "8968c77a-6b3d-4c04-9c56-6459ecefd86e",
+        "c7acbb4b-a089-47d3-ae9d-d5d7ff0c9d25",
+        "08dcbc11-c108-45fe-888b-99a156e5a25c"
+      ],
+      "fatti": 0,
+      "subiti": 2,
+      "playedAt": 1797371684036
+    }
+  },
   "draft": null,
   "market": {
     "presidents": 1,
@@ -857,5 +950,5 @@
       "mazzo": true
     }
   },
-  "updatedAt": 1797369835367
+  "updatedAt": 1797371703998
 }
