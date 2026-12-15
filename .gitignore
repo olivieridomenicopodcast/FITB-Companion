@@ -1,0 +1,13 @@
+node_modules
+dist
+*.local
+.DS_Store
+# Materiale originale del gioco: MAI nel repository
+riferimenti/
+foto-regolamento/
+regolamento/
+*.heic
+*.jpg
+*.jpeg
+!public/**/*.jpg
+*.tsbuildinfo

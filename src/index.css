@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #08130d;
+  --color-panel: #0f1f16;
+  --color-panel2: #152a1e;
+  --color-line: #21402e;
+  --color-ink: #e9f5ee;
+  --color-mute: #8aa597;
+  --color-club: #2fd37a;
+  --color-gold: #f5c542;
+  --color-bad: #ff7b7b;
+  --color-good: #4ade80;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Arial Narrow", "Roboto Condensed", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Le griglie non devono mai allargarsi oltre lo schermo per via del contenuto */
+@layer base {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+html {
+  color-scheme: dark;
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  margin: 0;
+  background:
+    radial-gradient(1200px 500px at 80% -10%, color-mix(in srgb, var(--color-club) 14%, transparent), transparent 60%),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.012) 0 56px, transparent 56px 112px),
+    var(--color-bg);
+  background-attachment: fixed;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  min-height: 100dvh;
+}
+.num {
+  font-variant-numeric: tabular-nums;
+}
+.display {
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+input,
+select,
+textarea {
+  font: inherit;
+}
+::selection {
+  background: color-mix(in srgb, var(--color-club) 40%, transparent);
+}
+.safe-b {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-gold) 70%, transparent); }
+  100% { box-shadow: 0 0 0 10px transparent; }
+}
+.pulse-ring {
+  animation: pulse-ring 1.4s ease-out infinite;
+}
