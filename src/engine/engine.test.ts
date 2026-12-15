@@ -145,3 +145,16 @@ describe('cosa serve per battere un BOT', () => {
     expect(targetsVsBot('E')).toEqual([{ salvi: 0, vittoria: 1, pareggio: 0 }])
   })
 })
+
+import { BONUS_TABLE, bonusRow } from '../data/bonusTable'
+describe('tabella bonus/malus', () => {
+  it('ha 24 righe e la colonna 12 è sempre giallo', () => {
+    expect(Object.keys(BONUS_TABLE)).toHaveLength(24)
+    for (const row of Object.values(BONUS_TABLE)) expect(row[12]).toBe('C.Gi')
+  })
+  it('letture chiave', () => {
+    expect(bonusRow('PC', 1, true)!.row[7]).toBe('Gol*')
+    expect(bonusRow('P', 1, true)!.key).toBe('P-1S')
+    expect(bonusRow('DC', 3, false)!.row[8]).toBe('Sal')
+  })
+})

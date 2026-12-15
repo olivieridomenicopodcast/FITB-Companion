@@ -9,7 +9,7 @@ import { BackupPanel, SyncPanel } from '../components/SettingsPanels'
 import { Button, Card, Field, H, Modal, Notice, Segmented, inputCls } from '../components/ui'
 
 const OPEN_POINTS = [
-  'Tabella bonus/malus per ruolo e slot: da trascrivere da una foto dritta della pagina e ricontrollare. Finché manca, gli esiti dei dadi si scelgono a mano.',
+  'Tabella bonus/malus: trascritta da foto, da ricontrollare con la pagina. Esito di rigori/punizioni (secondo tiro) e stato del 2° slot si scelgono a mano.',
   'Dado: si assume a 12 facce (numeri 1-12).',
   'BOT contro BOT: il beneficio del dado va solo alla squadra indicata (casa 1-6, trasferta 7-12). Torna con l\'esempio del manuale.',
   'Ritorno del calendario FULL e SPRINT: stesso calendario con casa/trasferta invertiti.',

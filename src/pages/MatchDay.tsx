@@ -1,10 +1,10 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { COEFFICIENTI } from '../data/teams'
-import { BONUS_TABLE_READY } from '../data/bonusTable'
-import { EVENT_BY_CODE, EVENTS, type EventCode } from '../engine/events'
+import { bonusRow } from '../data/bonusTable'
+import { EVENT_BY_CODE, EVENTS, type EventCode, type RawCode } from '../engine/events'
 import { scoreVsBot, targetsVsBot } from '../engine/match'
-import { MODULO_BY_CODE } from '../engine/rules'
+import { MODULO_BY_CODE, type Role } from '../engine/rules'
 import { OWN_ID, type SeasonTeam } from '../engine/schedule'
 import { nextOwnFixture, playerStats } from '../store/selectors'
 import { useStore } from '../store/store'
@@ -62,9 +62,6 @@ export default function MatchDay() {
             </div>
           ))}
         </Card>
-        {!BONUS_TABLE_READY && (
-          <Notice>Per ora scegli a mano l'esito del dado di ogni calciatore. La tastiera 1-12 arriva appena carichiamo la tabella bonus/malus dei ruoli.</Notice>
-        )}
         <Button variant="primary" className="min-h-14 text-lg" disabled={!lineupFull} onClick={() => st.startDraft(next.id)}>
           🎲 Inizia la partita
         </Button>
@@ -149,6 +146,14 @@ function Live({ opp, home, onFinish }: { opp: SeasonTeam; home: boolean; onFinis
   const left = home ? { name: myName, g: score.fatti, me: true } : { name: opp.name, g: score.subiti, me: false }
   const right = home ? { name: opp.name, g: score.subiti, me: false } : { name: myName, g: score.fatti, me: true }
   const result = score.fatti > score.subiti ? 'Vittoria' : score.fatti < score.subiti ? 'Sconfitta' : 'Pareggio'
+
+  // ruolo "di campo" per la tabella: se è fuori ruolo vale il 3° slot del ruolo della posizione
+  const ctxFor = (p: Player): { role: Role; outOfRole: boolean } => {
+    const v = views.find((x) => x.player?.id === p.id)
+    if (!v) return { role: p.role, outOfRole: false }
+    if (v.outOfRole) return { role: v.accepted[0], outOfRole: true }
+    return { role: v.accepted.includes(p.role) ? p.role : p.role2 && v.accepted.includes(p.role2) ? p.role2 : p.role, outOfRole: false }
+  }
 
   const rowFor = (p: Player, label: string, isSub = false) => {
     const evs = d.events.map((e, i) => ({ ...e, i })).filter((e) => e.playerId === p.id)
@@ -290,7 +295,7 @@ function Live({ opp, home, onFinish }: { opp: SeasonTeam; home: boolean; onFinis
         </div>
       </div>
 
-      <EventPicker player={picker} onClose={() => setPicker(null)} onPick={(code) => picker && (st.draftAddEvent(picker.id, code), setPicker(null))} />
+      <EventPicker key={picker?.id ?? 'none'} player={picker} ctx={picker ? ctxFor(picker) : null} onClose={() => setPicker(null)} onPick={(code) => picker && (st.draftAddEvent(picker.id, code), setPicker(null))} />
 
       <Modal open={subOpen} onClose={() => setSubOpen(false)} title="Chi subentra?">
         <div className="grid gap-1.5">
@@ -339,37 +344,119 @@ const GROUPS: { title: string; codes: EventCode[] }[] = [
   { title: 'Malus e cartellini', codes: ['Aut', 'C.Gi', 'C.Ro'] },
 ]
 
-function EventPicker({ player, onClose, onPick }: { player: Player | null; onClose: () => void; onPick: (c: EventCode) => void }) {
+const FOLLOW: Partial<Record<RawCode, { title: string; options: EventCode[] }>> = {
+  'R.Pr': { title: 'Rigore procurato: com\'è andato?', options: ['R.Pr+', 'R.Pr-'] },
+  'P.Pr': { title: 'Punizione procurata: com\'è andata?', options: ['P.Pr+', 'P.Pr-'] },
+  'R.Ca': { title: 'Rigore causato: com\'è andato?', options: ['R.Ca+', 'R.Ca-'] },
+}
+
+function EventPicker({ player, ctx, onClose, onPick }: { player: Player | null; ctx: { role: Role; outOfRole: boolean } | null; onClose: () => void; onPick: (c: EventCode) => void }) {
+  const [manual, setManual] = useState(false)
+  const [state2, setState2] = useState<1 | 3>(3)
+  const [follow, setFollow] = useState<RawCode | null>(null)
+  const [lastDie, setLastDie] = useState<number | null>(null)
+  const close = () => {
+    setFollow(null)
+    setLastDie(null)
+    setManual(false)
+    onClose()
+  }
+  if (!player || !ctx) return null
+
+  const slot: 1 | 3 = ctx.outOfRole ? 3 : player.slot === 1 ? 1 : player.slot === 3 ? 3 : state2
+  const info = bonusRow(ctx.role, slot, !ctx.outOfRole && player.prime)
+  const press = (n: number) => {
+    const code = info?.row[n]
+    setLastDie(n)
+    if (!code) return // neutro
+    if (FOLLOW[code]) return setFollow(code)
+    onPick(code as EventCode)
+    setFollow(null)
+    setLastDie(null)
+  }
+
   return (
-    <Modal open={!!player} onClose={onClose} title={player ? `Esito · ${player.name}` : ''}>
-      <p className="mb-3 text-sm text-mute">Cosa dice la tabella per il numero uscito? Se è neutro non serve segnare nulla.</p>
-      <div className="grid gap-4">
-        {GROUPS.map((g) => (
-          <div key={g.title}>
-            <div className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-mute">{g.title}</div>
-            <div className="grid grid-cols-2 gap-2">
-              {g.codes.map((c) => {
-                const meta = EVENTS.find((e) => e.code === c)!
-                return (
-                  <button
-                    key={c}
-                    onClick={() => onPick(c)}
-                    className={cx(
-                      'min-h-12 rounded-xl border px-3 py-1.5 text-left transition active:scale-[.98]',
-                      meta.tone === 'good' && 'border-good/30 bg-good/10 hover:bg-good/20',
-                      meta.tone === 'bad' && 'border-bad/30 bg-bad/10 hover:bg-bad/20',
-                      meta.tone === 'neutral' && 'border-line bg-panel2 hover:border-club/60',
-                    )}
-                  >
-                    <div className="text-sm font-bold">{meta.label}</div>
-                    {meta.hint && <div className="text-[11px] leading-tight text-mute">{meta.hint}</div>}
-                  </button>
-                )
-              })}
-            </div>
+    <Modal open onClose={close} title={`Esito · ${player.name}`}>
+      {follow ? (
+        <div className="grid gap-3">
+          <p className="text-sm font-semibold">{FOLLOW[follow]!.title}</p>
+          <p className="text-xs text-mute">[DA REGOLAMENTO] Il tiro di verifica si fa coi dadi/carte: segna qui il risultato.</p>
+          <div className="grid grid-cols-2 gap-2">
+            {FOLLOW[follow]!.options.map((c) => {
+              const meta = EVENT_BY_CODE.get(c)!
+              return (
+                <button key={c} onClick={() => (onPick(c), setFollow(null), setLastDie(null))} className="min-h-12 rounded-xl border border-line bg-panel2 px-3 py-2 text-left font-bold hover:border-club/60">
+                  {meta.label}
+                </button>
+              )
+            })}
           </div>
-        ))}
-      </div>
+          <Button onClick={() => setFollow(null)}>← Indietro</Button>
+        </div>
+      ) : !manual ? (
+        <div className="grid gap-3">
+          <div className="text-sm text-mute">
+            Riga della tabella: <b className="text-text">{ctx.role} {slot}S{info?.key.endsWith('*') ? '★' : ''}</b>
+            {ctx.outOfRole && ' (fuori ruolo → 3° slot)'}
+          </div>
+          {!ctx.outOfRole && player.slot === 2 && (
+            <div className="flex items-center gap-2 text-sm">
+              <span className="text-mute">2° slot, in questa partita vale:</span>
+              {([1, 3] as const).map((n) => (
+                <button key={n} onClick={() => setState2(n)} className={cx('min-h-9 rounded-lg border px-3 font-bold', state2 === n ? 'border-club bg-club/20' : 'border-line bg-panel2')}>
+                  {n}S
+                </button>
+              ))}
+            </div>
+          )}
+          <p className="text-sm">Che numero è uscito sul dado?</p>
+          <div className="grid grid-cols-4 gap-2">
+            {Array.from({ length: 12 }, (_, i) => i + 1).map((n) => (
+              <button key={n} onClick={() => press(n)} className="display num min-h-14 rounded-xl border border-line bg-panel2 text-2xl font-extrabold active:scale-95 hover:border-club/60">
+                {n}
+              </button>
+            ))}
+          </div>
+          {lastDie !== null && !info?.row[lastDie] && (
+            <Notice>Il {lastDie} è neutro per questo calciatore: nessun effetto.</Notice>
+          )}
+          <Button small onClick={() => setManual(true)}>Scegli a mano l'esito</Button>
+        </div>
+      ) : (
+        <div>
+          <p className="mb-3 text-sm text-mute">Scelta manuale dell'esito (carte speciali, correzioni).</p>
+          <div className="grid gap-4">
+            {GROUPS.map((g) => (
+              <div key={g.title}>
+                <div className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-mute">{g.title}</div>
+                <div className="grid grid-cols-2 gap-2">
+                  {g.codes.map((c) => {
+                    const meta = EVENTS.find((e) => e.code === c)!
+                    return (
+                      <button
+                        key={c}
+                        onClick={() => onPick(c)}
+                        className={cx(
+                          'min-h-12 rounded-xl border px-3 py-1.5 text-left transition active:scale-[.98]',
+                          meta.tone === 'good' && 'border-good/30 bg-good/10 hover:bg-good/20',
+                          meta.tone === 'bad' && 'border-bad/30 bg-bad/10 hover:bg-bad/20',
+                          meta.tone === 'neutral' && 'border-line bg-panel2 hover:border-club/60',
+                        )}
+                      >
+                        <div className="text-sm font-bold">{meta.label}</div>
+                        {meta.hint && <div className="text-[11px] leading-tight text-mute">{meta.hint}</div>}
+                      </button>
+                    )
+                  })}
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="mt-3">
+            <Button small onClick={() => setManual(false)}>← Tastiera dado</Button>
+          </div>
+        </div>
+      )}
     </Modal>
   )
 }
