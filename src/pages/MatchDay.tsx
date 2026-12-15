@@ -4,7 +4,7 @@ import { COEFFICIENTI } from '../data/teams'
 import { bonusRow } from '../data/bonusTable'
 import { EVENT_BY_CODE, EVENTS, type EventCode, type RawCode } from '../engine/events'
 import { scoreVsBot, targetsVsBot } from '../engine/match'
-import { MODULO_BY_CODE, type Role } from '../engine/rules'
+import { MODE_INFO, MODULO_BY_CODE, type Role } from '../engine/rules'
 import { OWN_ID, type SeasonTeam } from '../engine/schedule'
 import { nextOwnFixture, playerStats } from '../store/selectors'
 import { useStore } from '../store/store'
@@ -18,7 +18,7 @@ export default function MatchDay() {
   const st = useStore()
   const { season, club, roster, draft, matches } = st
   const [finished, setFinished] = useState<string | null>(null)
-  const stats = useMemo(() => playerStats({ roster, matches }), [roster, matches])
+  const stats = useMemo(() => playerStats({ roster, matches }, season ? MODE_INFO[season.mode].gialliSqualifica : 4), [roster, matches, season])
 
   if (!season || !club) return <Empty title="Serve una stagione" action={<Link to="/impostazioni"><Button variant="primary">Avvia una stagione</Button></Link>} />
 

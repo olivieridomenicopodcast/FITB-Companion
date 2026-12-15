@@ -4,7 +4,7 @@ import { buildSeason, OWN_ID } from '../engine/schedule'
 import { botVsBot, emptyCard, scoreVsBot, type CardEffects, type PlayerEvent } from '../engine/match'
 import { MODULO_BY_CODE, MODULI, type Mode, type Role } from '../engine/rules'
 import type { EventCode } from '../engine/events'
-import { suspendedIds } from './selectors'
+import { gialliSoglia, suspendedIds } from './selectors'
 import type { Club, MarketState, MatchDraft, MatchRecord, Move, Player, SaveData } from './types'
 
 const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now().toString(36))
@@ -137,7 +137,7 @@ export const useStore = create<Store>()(
         setModulo: (code) => {
           const s = get().season
           if (!s) return
-          touch({ season: { ...s, modulo: code, lineup: bestLineup(get().roster, code, s.lineup, suspendedIds(get())) } })
+          touch({ season: { ...s, modulo: code, lineup: bestLineup(get().roster, code, s.lineup, suspendedIds(get(), gialliSoglia(s.mode))) } })
         },
         setLineupSlot: (index, playerId) => {
           const s = get().season
@@ -149,7 +149,7 @@ export const useStore = create<Store>()(
         autoLineup: () => {
           const s = get().season
           if (!s) return
-          touch({ season: { ...s, lineup: bestLineup(get().roster, s.modulo, [], suspendedIds(get())) } })
+          touch({ season: { ...s, lineup: bestLineup(get().roster, s.modulo, [], suspendedIds(get(), gialliSoglia(s.mode))) } })
         },
 
         startDraft: (fixtureId) => {

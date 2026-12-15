@@ -199,3 +199,19 @@ describe('formazione automatica', () => {
     expect(withoutP1).toContain('p2')
   })
 })
+
+describe('cartellini', () => {
+  it('4 gialli in SPRINT squalificano per un turno e il conteggio riparte da zero', async () => {
+    const { playerStats } = await import('../store/selectors')
+    const pl = { id: 'x', name: 'X', role: 'CC' as const, slot: 1 as const, prime: false, fragile: false, icona: false }
+    const mk = (round: number, code: string) => ({ round, events: [{ playerId: 'x', code }], lineup: ['x'] }) as never
+    const matches = Object.fromEntries([1, 2, 3, 4].map((r) => [String(r), mk(r, 'C.Gi')]))
+    const s4 = playerStats({ roster: [pl], matches }, 4)[0]
+    expect(s4.saltaTurno).toBe(true)
+    expect(s4.motivoStop).toBe('gialli')
+    expect(s4.gialliCiclo).toBe(0)
+    const s3 = playerStats({ roster: [pl], matches: { '1': mk(1, 'C.Gi'), '2': mk(2, 'C.Gi'), '3': mk(3, 'C.Gi') } }, 4)[0]
+    expect(s3.saltaTurno).toBe(false)
+    expect(s3.gialliCiclo).toBe(3)
+  })
+})

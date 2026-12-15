@@ -15,7 +15,7 @@ const OPEN_POINTS = [
   'Ritorno del calendario FULL e SPRINT: stesso calendario con casa/trasferta invertiti.',
   'Doppietta (Gx2): contata come due gol che richiedono assist.',
   'Pari punti in classifica: il gioco prevede lo scontro diretto; qui l\'ordine è provvisorio (differenza reti, poi gol fatti).',
-  'Cartellini: il conteggio dei gialli non si azzera e il rosso dell\'ultima partita fa saltare il turno: “Schiera i migliori” non schiera i squalificati. Le squalifiche per somma di gialli non sono ancora automatiche.',
+  'Cartellini: la soglia dei gialli (4 in SPRINT/SMART, 5 in FULL) squalifica per un turno e poi il conteggio riparte da zero; il rosso dell\'ultima partita fa saltare il turno: “Schiera i migliori” non schiera i squalificati. Il ricominciare da zero dopo la squalifica è [DA CONFERMARE] (il manuale lo dà per implicito).',
   'Presidente contro Presidente, Coppa di Lega, mercato, clausole, asta e Draft: non ancora presenti.',
 ]
 

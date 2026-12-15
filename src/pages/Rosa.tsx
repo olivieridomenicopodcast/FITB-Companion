@@ -32,7 +32,7 @@ function Calciatori() {
   const { roster, matches, season, addPlayer, updatePlayer, removePlayer } = useStore()
   const [edit, setEdit] = useState<Player | 'new' | null>(null)
   const [quick, setQuick] = useState(false)
-  const stats = useMemo(() => playerStats({ roster, matches }), [roster, matches])
+  const stats = useMemo(() => playerStats({ roster, matches }, season ? MODE_INFO[season.mode].gialliSqualifica : 4), [roster, matches, season])
   const statOf = new Map(stats.map((s) => [s.player.id, s]))
   const soglia = season ? MODE_INFO[season.mode].gialliSqualifica : 4
 
@@ -119,8 +119,8 @@ function PlayerRow({ p, st, soglia, onClick }: { p: Player; st?: PlayerStats; so
           {p.ability && <span title="Abilità">{abilityIcon(p.ability)}</span>}
           {p.fragile && <span title="Fragilità fisica">🩹</span>}
           {p.clause && <Chip>💰 {p.clause} mln</Chip>}
-          {st && st.gialli > 0 && <Chip tone={st.gialli >= soglia - 1 ? 'bad' : 'neutral'}>🟨 {st.gialli}/{soglia}</Chip>}
-          {st?.saltaTurno && <Chip tone="bad">🟥 salta il turno</Chip>}
+          {st && st.gialliCiclo > 0 && <Chip tone={st.gialliCiclo >= soglia - 1 ? 'bad' : 'neutral'}>🟨 {st.gialliCiclo}/{soglia}</Chip>}
+          {st?.saltaTurno && <Chip tone="bad">{st.motivoStop === 'gialli' ? `🟨×${soglia} squalificato` : '🟥 salta il turno'}</Chip>}
         </div>
       </div>
       {st && (st.gol > 0 || st.assist > 0) && (
@@ -137,7 +137,7 @@ function PlayerRow({ p, st, soglia, onClick }: { p: Player; st?: PlayerStats; so
 function Formazione() {
   const { roster, season, matches, setModulo, setLineupSlot, autoLineup } = useStore()
   const [picking, setPicking] = useState<number | null>(null)
-  const stats = useMemo(() => playerStats({ roster, matches }), [roster, matches])
+  const stats = useMemo(() => playerStats({ roster, matches }, season ? MODE_INFO[season.mode].gialliSqualifica : 4), [roster, matches, season])
   if (!season) return <Empty title="Serve una stagione">Avvia una stagione dalle impostazioni per schierare la formazione.</Empty>
   const views = slotViews(season.modulo, season.lineup, roster)
   const inLineup = new Set(season.lineup.filter(Boolean) as string[])
@@ -146,10 +146,10 @@ function Formazione() {
   const flag = (p: Player) => (statOf.get(p.id)?.saltaTurno ? 'rosso' : null)
   const soglia = MODE_INFO[season.mode].gialliSqualifica
   const yellow = (p: Player) => {
-    const n = statOf.get(p.id)?.gialli ?? 0
+    const n = statOf.get(p.id)?.gialliCiclo ?? 0
     return n > 0 ? { n, alert: n >= soglia - 1 } : null
   }
-  const ammoniti = roster.filter((p) => (statOf.get(p.id)?.gialli ?? 0) > 0).sort((a, b) => (statOf.get(b.id)?.gialli ?? 0) - (statOf.get(a.id)?.gialli ?? 0))
+  const ammoniti = roster.filter((p) => (statOf.get(p.id)?.gialliCiclo ?? 0) > 0).sort((a, b) => (statOf.get(b.id)?.gialliCiclo ?? 0) - (statOf.get(a.id)?.gialliCiclo ?? 0))
   const squalificatiInCampo = views.filter((v) => v.player && statOf.get(v.player.id)?.saltaTurno)
   const outOfRole = views.filter((v) => v.outOfRole)
   const empty = views.filter((v) => !v.player)
@@ -190,7 +190,7 @@ function Formazione() {
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="text-xs font-bold text-mute">Ammoniti</span>
             {ammoniti.map((p) => {
-              const n = statOf.get(p.id)!.gialli
+              const n = statOf.get(p.id)!.gialliCiclo
               return (
                 <Chip key={p.id} tone={n >= soglia - 1 ? 'bad' : 'neutral'}>
                   🟨 {p.name} {n}/{soglia}
@@ -213,7 +213,7 @@ function Formazione() {
                 <span className="grid size-8 place-items-center rounded-lg bg-panel2 text-xs font-bold">{p.role}</span>
                 <span className="min-w-0 flex-1 truncate">{p.name}</span>
                 <Chip>{slotLabel(p)}</Chip>
-                {(statOf.get(p.id)?.gialli ?? 0) > 0 && <Chip tone={(statOf.get(p.id)?.gialli ?? 0) >= soglia - 1 ? 'bad' : 'neutral'}>🟨 {statOf.get(p.id)?.gialli}/{soglia}</Chip>}
+                {(statOf.get(p.id)?.gialliCiclo ?? 0) > 0 && <Chip tone={(statOf.get(p.id)?.gialliCiclo ?? 0) >= soglia - 1 ? 'bad' : 'neutral'}>🟨 {statOf.get(p.id)?.gialliCiclo}/{soglia}</Chip>}
                 {statOf.get(p.id)?.saltaTurno && <span title="Squalificato">🟥</span>}
               </div>
             ))}

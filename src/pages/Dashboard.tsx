@@ -14,7 +14,7 @@ import { cx } from '../lib'
 export default function Dashboard() {
   const { club, season, roster, matches } = useStore()
   const rows = useMemo(() => (season ? computeStandings(season.teams, season.fixtures) : []), [season])
-  const stats = useMemo(() => playerStats({ roster, matches }), [roster, matches])
+  const stats = useMemo(() => playerStats({ roster, matches }, season ? MODE_INFO[season.mode].gialliSqualifica : 4), [roster, matches, season])
   if (!club) return null
   if (!season) {
     return (
@@ -130,7 +130,7 @@ export default function Dashboard() {
             )}
             {squal.map((s) => (
               <Notice key={s.player.id} tone="bad">
-                🟥 {s.player.name} salta il turno (rosso nell'ultima partita).
+                {s.motivoStop === 'gialli' ? '🟨' : '🟥'} {s.player.name} salta il turno ({s.motivoStop === 'gialli' ? 'soglia di gialli raggiunta' : 'rosso'} nell'ultima partita).
               </Notice>
             ))}
           </div>

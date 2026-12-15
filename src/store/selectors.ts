@@ -7,18 +7,22 @@ export interface PlayerStats {
   gol: number
   assist: number
   salvati: number
+  /** gialli totali in stagione */
   gialli: number
+  /** gialli del ciclo in corso: si azzera quando scatta la squalifica per somma di gialli */
+  gialliCiclo: number
   rossi: number
   presenze: number
-  /** Ha preso il rosso nell'ultima partita giocata: salta il turno */
+  /** Salta il turno: rosso, oppure giallo che completa la soglia, nell'ultima partita giocata */
   saltaTurno: boolean
+  motivoStop?: 'rosso' | 'gialli'
 }
 
-export function playerStats(data: Pick<SaveData, 'roster' | 'matches'>): PlayerStats[] {
+export function playerStats(data: Pick<SaveData, 'roster' | 'matches'>, soglia = 4): PlayerStats[] {
   const matches = Object.values(data.matches).sort((a, b) => a.round - b.round)
   const lastRound = matches.length ? matches[matches.length - 1] : null
   return data.roster.map((player) => {
-    const s: PlayerStats = { player, gol: 0, assist: 0, salvati: 0, gialli: 0, rossi: 0, presenze: 0, saltaTurno: false }
+    const s: PlayerStats = { player, gol: 0, assist: 0, salvati: 0, gialli: 0, gialliCiclo: 0, rossi: 0, presenze: 0, saltaTurno: false }
     for (const m of matches) {
       if (m.lineup.includes(player.id)) s.presenze++
       for (const e of m.events) {
@@ -31,14 +35,24 @@ export function playerStats(data: Pick<SaveData, 'roster' | 'matches'>): PlayerS
         else if (e.code === 'C.Ro') s.rossi++
       }
     }
-    if (lastRound) s.saltaTurno = lastRound.events.some((e) => e.playerId === player.id && e.code === 'C.Ro')
+    s.gialliCiclo = s.gialli % soglia
+    if (lastRound) {
+      const own = lastRound.events.filter((e) => e.playerId === player.id)
+      if (own.some((e) => e.code === 'C.Ro')) {
+        s.saltaTurno = true
+        s.motivoStop = 'rosso'
+      } else if (own.some((e) => e.code === 'C.Gi') && s.gialli > 0 && s.gialli % soglia === 0) {
+        s.saltaTurno = true
+        s.motivoStop = 'gialli'
+      }
+    }
     return s
   })
 }
 
-/** Calciatori che saltano la prossima partita (rosso nell'ultima giornata giocata). */
-export function suspendedIds(data: Pick<SaveData, 'roster' | 'matches'>): Set<string> {
-  return new Set(playerStats(data).filter((x) => x.saltaTurno).map((x) => x.player.id))
+/** Calciatori che saltano la prossima partita (rosso, o gialli che completano la soglia, nell'ultima giornata giocata). */
+export function suspendedIds(data: Pick<SaveData, 'roster' | 'matches'>, soglia = 4): Set<string> {
+  return new Set(playerStats(data, soglia).filter((x) => x.saltaTurno).map((x) => x.player.id))
 }
 
 export function nextOwnFixture(fixtures: Fixture[]): Fixture | null {
