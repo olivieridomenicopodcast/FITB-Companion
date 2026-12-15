@@ -1,0 +1,861 @@
+{
+  "version": 1,
+  "club": {
+    "name": "La JuuJ aL",
+    "president": "Niks",
+    "primary": "#ffffff",
+    "secondary": "#161616",
+    "pattern": "stripes"
+  },
+  "roster": [
+    {
+      "name": "SP 99",
+      "role": "SP",
+      "slot": 3,
+      "prime": false,
+      "fragile": false,
+      "icona": false,
+      "id": "2a8f76de-51af-4fb9-b1e0-d1cb78f29a47"
+    },
+    {
+      "name": "DC 25",
+      "role": "DC",
+      "slot": 3,
+      "prime": false,
+      "fragile": false,
+      "icona": false,
+      "id": "aa647e2d-9a42-43b7-b957-cc294455978e"
+    },
+    {
+      "name": "CC 10",
+      "role": "CC",
+      "slot": 3,
+      "prime": false,
+      "fragile": false,
+      "icona": false,
+      "id": "ca239e01-64ff-4466-b1b8-498a1c7a75f9"
+    },
+    {
+      "name": "P 22",
+      "role": "P",
+      "slot": 3,
+      "prime": false,
+      "fragile": false,
+      "icona": false,
+      "id": "55c87a95-5b81-4323-8881-7f15635a35ca"
+    },
+    {
+      "name": "DC 13",
+      "role": "DC",
+      "slot": 1,
+      "prime": false,
+      "fragile": false,
+      "icona": false,
+      "id": "290a3883-9c37-47f6-80ea-bcadcf82be61"
+    },
+    {
+      "name": "SP 45",
+      "role": "SP",
+      "slot": 3,
+      "prime": true,
+      "fragile": false,
+      "icona": false,
+      "id": "08dcbc11-c108-45fe-888b-99a156e5a25c"
+    },
+    {
+      "name": "PC 1",
+      "role": "PC",
+      "slot": 1,
+      "prime": false,
+      "fragile": false,
+      "icona": false,
+      "id": "c7acbb4b-a089-47d3-ae9d-d5d7ff0c9d25"
+    },
+    {
+      "name": "P 25",
+      "role": "P",
+      "slot": 1,
+      "prime": false,
+      "fragile": false,
+      "icona": false,
+      "id": "15c84759-dcc8-4c35-8379-68dd62d586c0"
+    },
+    {
+      "name": "CE 11",
+      "role": "CE",
+      "slot": 1,
+      "prime": false,
+      "fragile": false,
+      "icona": false,
+      "id": "865f27ba-ec0e-48a2-aea9-9eceb595e91c"
+    },
+    {
+      "name": "DE 18",
+      "role": "DE",
+      "slot": 3,
+      "prime": false,
+      "fragile": false,
+      "icona": false,
+      "id": "644ca4f9-9036-475d-8ca7-b5bd0ad6e9a3"
+    },
+    {
+      "name": "DE 3",
+      "role": "DE",
+      "slot": 3,
+      "prime": false,
+      "fragile": false,
+      "icona": false,
+      "id": "c003d03b-7cf3-46a8-8160-defa4071713e"
+    },
+    {
+      "name": "CC 12",
+      "role": "CC",
+      "slot": 1,
+      "prime": false,
+      "fragile": false,
+      "icona": false,
+      "id": "92a823d4-2887-44c4-9396-87acd8fe6570"
+    },
+    {
+      "name": "DE 3",
+      "role": "DE",
+      "slot": 1,
+      "prime": false,
+      "fragile": false,
+      "icona": false,
+      "id": "05d91a65-b21e-4936-98d1-af96abf1cfe9"
+    },
+    {
+      "name": "CE 39",
+      "role": "CE",
+      "slot": 3,
+      "prime": false,
+      "fragile": false,
+      "icona": false,
+      "id": "8968c77a-6b3d-4c04-9c56-6459ecefd86e"
+    },
+    {
+      "name": "PC 9",
+      "role": "PC",
+      "slot": 3,
+      "prime": false,
+      "fragile": false,
+      "icona": false,
+      "id": "04279cf9-1b85-4632-81a8-53fdcb3b1667"
+    },
+    {
+      "name": "CC 90",
+      "role": "CC",
+      "slot": 3,
+      "prime": false,
+      "fragile": false,
+      "icona": false,
+      "id": "d5dce404-de79-4fa6-9f33-84be9ecbb593"
+    },
+    {
+      "name": "CE 77",
+      "role": "CE",
+      "slot": 3,
+      "prime": false,
+      "fragile": false,
+      "icona": false,
+      "id": "f36e474c-4192-4156-b039-519e6500719c"
+    },
+    {
+      "name": "DC 44",
+      "role": "DC",
+      "slot": 3,
+      "prime": false,
+      "fragile": false,
+      "icona": false,
+      "id": "0d109097-37c3-4a03-b191-05a0cc0ef8e2"
+    }
+  ],
+  "season": {
+    "label": "Stagione 2026",
+    "mode": "SPRINT",
+    "takeover": "torinese-bn",
+    "teams": [
+      {
+        "id": "own",
+        "name": "La JuuJ aL",
+        "fascia": null,
+        "own": true
+      },
+      {
+        "id": "milanese-na",
+        "name": "Milanese NerAzzurra",
+        "fascia": "A"
+      },
+      {
+        "id": "milanese-rn",
+        "name": "Milanese RossoNera",
+        "fascia": "B"
+      },
+      {
+        "id": "partenopea-a",
+        "name": "Partenopea Azzurra",
+        "fascia": "B"
+      },
+      {
+        "id": "torinese-g",
+        "name": "Torinese Granata",
+        "fascia": "C"
+      },
+      {
+        "id": "udine-bn",
+        "name": "Udine BiancoNera",
+        "fascia": "C"
+      },
+      {
+        "id": "parmense-gb",
+        "name": "Parmense GialloBlu",
+        "fascia": "D"
+      },
+      {
+        "id": "lagunare-av",
+        "name": "Lagunare ArancioVerde",
+        "fascia": "E"
+      }
+    ],
+    "fixtures": [
+      {
+        "id": "r1m1",
+        "round": 1,
+        "home": "milanese-rn",
+        "away": "own",
+        "played": false
+      },
+      {
+        "id": "r1m2",
+        "round": 1,
+        "home": "milanese-na",
+        "away": "parmense-gb",
+        "played": false
+      },
+      {
+        "id": "r1m3",
+        "round": 1,
+        "home": "torinese-g",
+        "away": "partenopea-a",
+        "played": false
+      },
+      {
+        "id": "r1m4",
+        "round": 1,
+        "home": "udine-bn",
+        "away": "lagunare-av",
+        "played": false
+      },
+      {
+        "id": "r2m1",
+        "round": 2,
+        "home": "own",
+        "away": "milanese-na",
+        "played": false
+      },
+      {
+        "id": "r2m2",
+        "round": 2,
+        "home": "milanese-rn",
+        "away": "udine-bn",
+        "played": false
+      },
+      {
+        "id": "r2m3",
+        "round": 2,
+        "home": "partenopea-a",
+        "away": "lagunare-av",
+        "played": false
+      },
+      {
+        "id": "r2m4",
+        "round": 2,
+        "home": "parmense-gb",
+        "away": "torinese-g",
+        "played": false
+      },
+      {
+        "id": "r3m1",
+        "round": 3,
+        "home": "milanese-na",
+        "away": "milanese-rn",
+        "played": false
+      },
+      {
+        "id": "r3m2",
+        "round": 3,
+        "home": "torinese-g",
+        "away": "own",
+        "played": false
+      },
+      {
+        "id": "r3m3",
+        "round": 3,
+        "home": "lagunare-av",
+        "away": "parmense-gb",
+        "played": false
+      },
+      {
+        "id": "r3m4",
+        "round": 3,
+        "home": "udine-bn",
+        "away": "partenopea-a",
+        "played": false
+      },
+      {
+        "id": "r4m1",
+        "round": 4,
+        "home": "own",
+        "away": "lagunare-av",
+        "played": false
+      },
+      {
+        "id": "r4m2",
+        "round": 4,
+        "home": "milanese-rn",
+        "away": "torinese-g",
+        "played": false
+      },
+      {
+        "id": "r4m3",
+        "round": 4,
+        "home": "parmense-gb",
+        "away": "partenopea-a",
+        "played": false
+      },
+      {
+        "id": "r4m4",
+        "round": 4,
+        "home": "milanese-na",
+        "away": "udine-bn",
+        "played": false
+      },
+      {
+        "id": "r5m1",
+        "round": 5,
+        "home": "torinese-g",
+        "away": "milanese-na",
+        "played": false
+      },
+      {
+        "id": "r5m2",
+        "round": 5,
+        "home": "lagunare-av",
+        "away": "milanese-rn",
+        "played": false
+      },
+      {
+        "id": "r5m3",
+        "round": 5,
+        "home": "partenopea-a",
+        "away": "own",
+        "played": false
+      },
+      {
+        "id": "r5m4",
+        "round": 5,
+        "home": "udine-bn",
+        "away": "parmense-gb",
+        "played": false
+      },
+      {
+        "id": "r6m1",
+        "round": 6,
+        "home": "own",
+        "away": "parmense-gb",
+        "played": false
+      },
+      {
+        "id": "r6m2",
+        "round": 6,
+        "home": "milanese-rn",
+        "away": "partenopea-a",
+        "played": false
+      },
+      {
+        "id": "r6m3",
+        "round": 6,
+        "home": "milanese-na",
+        "away": "lagunare-av",
+        "played": false
+      },
+      {
+        "id": "r6m4",
+        "round": 6,
+        "home": "torinese-g",
+        "away": "udine-bn",
+        "played": false
+      },
+      {
+        "id": "r7m1",
+        "round": 7,
+        "home": "lagunare-av",
+        "away": "torinese-g",
+        "played": false
+      },
+      {
+        "id": "r7m2",
+        "round": 7,
+        "home": "partenopea-a",
+        "away": "milanese-na",
+        "played": false
+      },
+      {
+        "id": "r7m3",
+        "round": 7,
+        "home": "parmense-gb",
+        "away": "milanese-rn",
+        "played": false
+      },
+      {
+        "id": "r7m4",
+        "round": 7,
+        "home": "udine-bn",
+        "away": "own",
+        "played": false
+      },
+      {
+        "id": "r8m1",
+        "round": 8,
+        "home": "own",
+        "away": "milanese-rn",
+        "played": false
+      },
+      {
+        "id": "r8m2",
+        "round": 8,
+        "home": "parmense-gb",
+        "away": "milanese-na",
+        "played": false
+      },
+      {
+        "id": "r8m3",
+        "round": 8,
+        "home": "partenopea-a",
+        "away": "torinese-g",
+        "played": false
+      },
+      {
+        "id": "r8m4",
+        "round": 8,
+        "home": "lagunare-av",
+        "away": "udine-bn",
+        "played": false
+      },
+      {
+        "id": "r9m1",
+        "round": 9,
+        "home": "milanese-na",
+        "away": "own",
+        "played": false
+      },
+      {
+        "id": "r9m2",
+        "round": 9,
+        "home": "udine-bn",
+        "away": "milanese-rn",
+        "played": false
+      },
+      {
+        "id": "r9m3",
+        "round": 9,
+        "home": "lagunare-av",
+        "away": "partenopea-a",
+        "played": false
+      },
+      {
+        "id": "r9m4",
+        "round": 9,
+        "home": "torinese-g",
+        "away": "parmense-gb",
+        "played": false
+      },
+      {
+        "id": "r10m1",
+        "round": 10,
+        "home": "milanese-rn",
+        "away": "milanese-na",
+        "played": false
+      },
+      {
+        "id": "r10m2",
+        "round": 10,
+        "home": "own",
+        "away": "torinese-g",
+        "played": false
+      },
+      {
+        "id": "r10m3",
+        "round": 10,
+        "home": "parmense-gb",
+        "away": "lagunare-av",
+        "played": false
+      },
+      {
+        "id": "r10m4",
+        "round": 10,
+        "home": "partenopea-a",
+        "away": "udine-bn",
+        "played": false
+      },
+      {
+        "id": "r11m1",
+        "round": 11,
+        "home": "lagunare-av",
+        "away": "own",
+        "played": false
+      },
+      {
+        "id": "r11m2",
+        "round": 11,
+        "home": "torinese-g",
+        "away": "milanese-rn",
+        "played": false
+      },
+      {
+        "id": "r11m3",
+        "round": 11,
+        "home": "partenopea-a",
+        "away": "parmense-gb",
+        "played": false
+      },
+      {
+        "id": "r11m4",
+        "round": 11,
+        "home": "udine-bn",
+        "away": "milanese-na",
+        "played": false
+      },
+      {
+        "id": "r12m1",
+        "round": 12,
+        "home": "milanese-na",
+        "away": "torinese-g",
+        "played": false
+      },
+      {
+        "id": "r12m2",
+        "round": 12,
+        "home": "milanese-rn",
+        "away": "lagunare-av",
+        "played": false
+      },
+      {
+        "id": "r12m3",
+        "round": 12,
+        "home": "own",
+        "away": "partenopea-a",
+        "played": false
+      },
+      {
+        "id": "r12m4",
+        "round": 12,
+        "home": "parmense-gb",
+        "away": "udine-bn",
+        "played": false
+      },
+      {
+        "id": "r13m1",
+        "round": 13,
+        "home": "parmense-gb",
+        "away": "own",
+        "played": false
+      },
+      {
+        "id": "r13m2",
+        "round": 13,
+        "home": "partenopea-a",
+        "away": "milanese-rn",
+        "played": false
+      },
+      {
+        "id": "r13m3",
+        "round": 13,
+        "home": "lagunare-av",
+        "away": "milanese-na",
+        "played": false
+      },
+      {
+        "id": "r13m4",
+        "round": 13,
+        "home": "udine-bn",
+        "away": "torinese-g",
+        "played": false
+      },
+      {
+        "id": "r14m1",
+        "round": 14,
+        "home": "torinese-g",
+        "away": "lagunare-av",
+        "played": false
+      },
+      {
+        "id": "r14m2",
+        "round": 14,
+        "home": "milanese-na",
+        "away": "partenopea-a",
+        "played": false
+      },
+      {
+        "id": "r14m3",
+        "round": 14,
+        "home": "milanese-rn",
+        "away": "parmense-gb",
+        "played": false
+      },
+      {
+        "id": "r14m4",
+        "round": 14,
+        "home": "own",
+        "away": "udine-bn",
+        "played": false
+      }
+    ],
+    "modulo": "433",
+    "lineup": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "matches": {},
+  "draft": null,
+  "market": {
+    "presidents": 1,
+    "project": "nessuno",
+    "moves": [
+      {
+        "phase": "draft",
+        "kind": "acquisto",
+        "name": "SP 99",
+        "role": "SP",
+        "slot": 3,
+        "prime": false,
+        "price": 0,
+        "id": "a14a4fad-0b07-412c-b755-72f9b0a86f15",
+        "playerId": "2a8f76de-51af-4fb9-b1e0-d1cb78f29a47",
+        "at": 1797368422434
+      },
+      {
+        "phase": "draft",
+        "kind": "acquisto",
+        "name": "DC 25",
+        "role": "DC",
+        "slot": 3,
+        "prime": false,
+        "price": 0,
+        "id": "b4a420ef-b73c-40fd-b245-2cabd1ffa6a5",
+        "playerId": "aa647e2d-9a42-43b7-b957-cc294455978e",
+        "at": 1797368453522
+      },
+      {
+        "phase": "draft",
+        "kind": "acquisto",
+        "name": "CC 10",
+        "role": "CC",
+        "slot": 3,
+        "prime": false,
+        "price": 0,
+        "id": "1f16ccfa-5e97-413c-a1e4-8a2e1aa3089f",
+        "playerId": "ca239e01-64ff-4466-b1b8-498a1c7a75f9",
+        "at": 1797368498238
+      },
+      {
+        "phase": "draft",
+        "kind": "acquisto",
+        "name": "P 22",
+        "role": "P",
+        "slot": 3,
+        "prime": false,
+        "price": 0,
+        "id": "4d680472-a732-4188-a961-e6b90039137b",
+        "playerId": "55c87a95-5b81-4323-8881-7f15635a35ca",
+        "at": 1797368531255
+      },
+      {
+        "phase": "draft",
+        "kind": "acquisto",
+        "name": "DC 13",
+        "role": "DC",
+        "slot": 1,
+        "prime": false,
+        "price": 0,
+        "id": "6db10d80-597c-40c4-aff6-1850adb042cd",
+        "playerId": "290a3883-9c37-47f6-80ea-bcadcf82be61",
+        "at": 1797368566459
+      },
+      {
+        "phase": "draft",
+        "kind": "acquisto",
+        "name": "SP 45",
+        "role": "SP",
+        "slot": 3,
+        "prime": true,
+        "price": 0,
+        "id": "1fcc5062-1ee9-4640-af5b-b11517b3932c",
+        "playerId": "08dcbc11-c108-45fe-888b-99a156e5a25c",
+        "at": 1797368618151
+      },
+      {
+        "phase": "draft",
+        "kind": "acquisto",
+        "name": "PC 1",
+        "role": "PC",
+        "slot": 1,
+        "prime": false,
+        "price": 0,
+        "id": "01abf0f3-c9ed-43af-bdd6-7e679059ac97",
+        "playerId": "c7acbb4b-a089-47d3-ae9d-d5d7ff0c9d25",
+        "at": 1797368651996
+      },
+      {
+        "phase": "draft",
+        "kind": "acquisto",
+        "name": "P 25",
+        "role": "P",
+        "slot": 1,
+        "prime": false,
+        "price": 0,
+        "id": "f28af0a4-eb09-47e3-8b1a-3f9e4b025bd2",
+        "playerId": "15c84759-dcc8-4c35-8379-68dd62d586c0",
+        "at": 1797368684164
+      },
+      {
+        "phase": "draft",
+        "kind": "acquisto",
+        "name": "CE 11",
+        "role": "CE",
+        "slot": 1,
+        "prime": false,
+        "price": 0,
+        "id": "ea6f557c-f8d2-4eaa-8bbc-021086263de2",
+        "playerId": "865f27ba-ec0e-48a2-aea9-9eceb595e91c",
+        "at": 1797368730921
+      },
+      {
+        "phase": "draft",
+        "kind": "acquisto",
+        "name": "DE 18",
+        "role": "DE",
+        "slot": 3,
+        "prime": false,
+        "price": 0,
+        "id": "9605c8ae-89e4-4250-8351-572f6b33f2d5",
+        "playerId": "644ca4f9-9036-475d-8ca7-b5bd0ad6e9a3",
+        "at": 1797368826398
+      },
+      {
+        "phase": "draft",
+        "kind": "acquisto",
+        "name": "DE 3",
+        "role": "DE",
+        "slot": 3,
+        "prime": false,
+        "price": 0,
+        "id": "fd52dba2-cd95-407f-825f-0baa3452f9fa",
+        "playerId": "c003d03b-7cf3-46a8-8160-defa4071713e",
+        "at": 1797368836294
+      },
+      {
+        "phase": "draft",
+        "kind": "acquisto",
+        "name": "CC 12",
+        "role": "CC",
+        "slot": 1,
+        "prime": false,
+        "price": 0,
+        "id": "8acde852-f762-421a-87e9-f4363d4e5dff",
+        "playerId": "92a823d4-2887-44c4-9396-87acd8fe6570",
+        "at": 1797368855374
+      },
+      {
+        "phase": "draft",
+        "kind": "acquisto",
+        "name": "DE 3",
+        "role": "DE",
+        "slot": 1,
+        "prime": false,
+        "price": 0,
+        "id": "4f6786da-8d15-4315-8045-0f3d14792152",
+        "playerId": "05d91a65-b21e-4936-98d1-af96abf1cfe9",
+        "at": 1797368948719
+      },
+      {
+        "phase": "draft",
+        "kind": "acquisto",
+        "name": "CE 39",
+        "role": "CE",
+        "slot": 3,
+        "prime": false,
+        "price": 0,
+        "id": "d7a8c8e2-193c-468e-af55-a43ca5cf3bf6",
+        "playerId": "8968c77a-6b3d-4c04-9c56-6459ecefd86e",
+        "at": 1797368962892
+      },
+      {
+        "phase": "draft",
+        "kind": "acquisto",
+        "name": "PC 9",
+        "role": "PC",
+        "slot": 3,
+        "prime": false,
+        "price": 0,
+        "id": "7285b5a2-958e-4339-b262-8987fe6a8d15",
+        "playerId": "04279cf9-1b85-4632-81a8-53fdcb3b1667",
+        "at": 1797369070744
+      },
+      {
+        "phase": "draft",
+        "kind": "acquisto",
+        "name": "CC 90",
+        "role": "CC",
+        "slot": 3,
+        "prime": false,
+        "price": 0,
+        "id": "247693e2-2ea5-45b9-82d1-3340f4b47ee2",
+        "playerId": "d5dce404-de79-4fa6-9f33-84be9ecbb593",
+        "at": 1797369104504
+      },
+      {
+        "phase": "draft",
+        "kind": "acquisto",
+        "name": "CE 77",
+        "role": "CE",
+        "slot": 3,
+        "prime": false,
+        "price": 0,
+        "id": "b1d10a20-11c8-42aa-9166-fb73da44b2ea",
+        "playerId": "f36e474c-4192-4156-b039-519e6500719c",
+        "at": 1797369145532
+      },
+      {
+        "phase": "draft",
+        "kind": "acquisto",
+        "name": "DC 44",
+        "role": "DC",
+        "slot": 3,
+        "prime": false,
+        "price": 35,
+        "id": "2f3d3875-979a-4e98-b026-74d959fff62d",
+        "playerId": "0d109097-37c3-4a03-b191-05a0cc0ef8e2",
+        "at": 1797369624059
+      }
+    ],
+    "skipsUsed": 0,
+    "steps": {
+      "team": true,
+      "potenz": true,
+      "mazzo": true
+    }
+  },
+  "updatedAt": 1797369624059
+}
