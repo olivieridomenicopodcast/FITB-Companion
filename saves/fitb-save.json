@@ -168,7 +168,7 @@
       "prime": false,
       "fragile": false,
       "icona": false,
-      "id": "0d109097-37c3-4a03-b191-05a0cc0ef8e2"
+      "id": "17db0835-c129-4cc5-8402-c7b195b1bc88"
     }
   ],
   "season": {
@@ -612,19 +612,19 @@
         "played": false
       }
     ],
-    "modulo": "433",
+    "modulo": "442",
     "lineup": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
+      "15c84759-dcc8-4c35-8379-68dd62d586c0",
+      "05d91a65-b21e-4936-98d1-af96abf1cfe9",
+      "290a3883-9c37-47f6-80ea-bcadcf82be61",
+      "aa647e2d-9a42-43b7-b957-cc294455978e",
+      "644ca4f9-9036-475d-8ca7-b5bd0ad6e9a3",
+      "865f27ba-ec0e-48a2-aea9-9eceb595e91c",
+      "92a823d4-2887-44c4-9396-87acd8fe6570",
+      "ca239e01-64ff-4466-b1b8-498a1c7a75f9",
+      "8968c77a-6b3d-4c04-9c56-6459ecefd86e",
+      "c7acbb4b-a089-47d3-ae9d-d5d7ff0c9d25",
+      "08dcbc11-c108-45fe-888b-99a156e5a25c"
     ]
   },
   "matches": {},
@@ -844,10 +844,10 @@
         "role": "DC",
         "slot": 3,
         "prime": false,
-        "price": 35,
-        "id": "2f3d3875-979a-4e98-b026-74d959fff62d",
-        "playerId": "0d109097-37c3-4a03-b191-05a0cc0ef8e2",
-        "at": 1797369624059
+        "price": 30,
+        "id": "0a99bda8-6a36-43b9-b223-e155d537c401",
+        "playerId": "17db0835-c129-4cc5-8402-c7b195b1bc88",
+        "at": 1797369768064
       }
     ],
     "skipsUsed": 0,
@@ -857,5 +857,5 @@
       "mazzo": true
     }
   },
-  "updatedAt": 1797369624059
+  "updatedAt": 1797369835367
 }
