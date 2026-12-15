@@ -155,7 +155,8 @@ describe('tabella bonus/malus', () => {
   it('letture chiave', () => {
     expect(bonusRow('PC', 1, true)!.row[7]).toBe('Gol*')
     expect(bonusRow('P', 1, true)!.key).toBe('P-1S')
-    expect(bonusRow('DC', 3, false)!.row[8]).toBe('Sal')
+    expect(bonusRow('DC', 1, false)!.row[8]).toBe('Sal')
+    expect(bonusRow('DC', 3, false)!.row[5]).toBe('Aut') // card DC 3° slot reale
   })
 })
 

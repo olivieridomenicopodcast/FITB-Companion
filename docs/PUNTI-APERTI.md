@@ -5,7 +5,7 @@ l'app usa l'ipotesi indicata (ognuna è marcata `[DA CONFERMARE]` / `[DA REGOLAM
 
 | Tema | Ipotesi attuale |
 |---|---|
-| Tabella bonus/malus per ruolo e slot | Trascritta da foto (v0.2): da ricontrollare riga per riga col regolamento. Dubbi di lettura: DE 3S* (Ast al 4), CC 3S* (quasi vuota). Esito rigori/punizioni procurati/causati e stato del 2° slot: [DA REGOLAMENTO], scelti a mano |
+| Tabella bonus/malus per ruolo e slot | Trascritta da foto (v0.2): da ricontrollare riga per riga col regolamento. Le prime 12 righe sono state corrette con le card fisiche (DC 1S/3S, CC 3S/1S, DE 1S, P). Da confermare ancora: DC 3S*, DE 3S, DE 3S*, CC 3S*. Esito rigori/punizioni procurati/causati e stato del 2° slot: [DA REGOLAMENTO], scelti a mano |
 | Dado | 12 facce (1-12) |
 | BOT contro BOT | Il beneficio del dado va solo alla squadra indicata (casa 1-6, trasferta 7-12) |
 | Ritorno del calendario (FULL, SPRINT) | Stesse partite con casa e trasferta invertite |
