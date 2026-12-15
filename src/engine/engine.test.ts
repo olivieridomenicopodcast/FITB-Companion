@@ -158,3 +158,25 @@ describe('tabella bonus/malus', () => {
     expect(bonusRow('DC', 3, false)!.row[8]).toBe('Sal')
   })
 })
+
+import { controfferta, phaseBudget, summarize } from './market'
+describe('mercato', () => {
+  it('budget per progetto', () => {
+    expect(phaseBudget('continuita', 'asta', 2)).toBe(650)
+    expect(phaseBudget('rivoluzione', 'asta', 2)).toBe(750)
+    expect(phaseBudget('continuita', 'riparazione', 2)).toBe(80)
+    expect(phaseBudget('rivoluzione', 'riparazione', 2)).toBe(100)
+    expect(phaseBudget('nessuno', 'draft', 1)).toBe(100)
+  })
+  it('controfferta dal manuale: 7 poi 2 = 72', () => {
+    expect(controfferta(7, 2).value).toBe(72)
+    expect(controfferta(11, null).value).toBeNull()
+  })
+  it('riepilogo fase', () => {
+    const mv = (price: number, kind: 'acquisto' | 'svincolo' = 'acquisto') => ({ id: String(price), phase: 'asta' as const, kind, name: 'x', price, at: 0 })
+    const s = summarize([mv(10), mv(25), mv(0, 'svincolo')], 'asta', 650)
+    expect(s.speso).toBe(35)
+    expect(s.rimasto).toBe(615)
+    expect(s.svincoli).toBe(1)
+  })
+})

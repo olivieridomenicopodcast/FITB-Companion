@@ -4,7 +4,7 @@ import { buildSeason, OWN_ID } from '../engine/schedule'
 import { botVsBot, emptyCard, scoreVsBot, type CardEffects, type PlayerEvent } from '../engine/match'
 import { MODULO_BY_CODE, MODULI, type Mode, type Role } from '../engine/rules'
 import type { EventCode } from '../engine/events'
-import type { Club, MatchDraft, MatchRecord, Player, SaveData } from './types'
+import type { Club, MarketState, MatchDraft, MatchRecord, Move, Player, SaveData } from './types'
 
 const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now().toString(36))
 
@@ -30,18 +30,25 @@ interface Actions {
   simulateRound: (round: number) => void
   reopenFixture: (fixtureId: string) => void
   loadSave: (data: SaveData) => void
+  setMarket: (patch: Partial<Omit<MarketState, 'moves'>>) => void
+  addMove: (m: Omit<Move, 'id' | 'at'>, addToRoster?: Omit<Player, 'id'>) => void
+  removeMove: (id: string) => void
+  toggleStep: (key: string) => void
   resetAll: () => void
 }
 
-export type Store = SaveData & Actions
+export const emptyMarket = (): MarketState => ({ presidents: 1, project: 'nessuno', moves: [], skipsUsed: 0, steps: {} })
 
-const initial = (): SaveData => ({
+export type Store = Omit<SaveData, 'market'> & { market: MarketState } & Actions
+
+const initial = (): Omit<SaveData, 'market'> & { market: MarketState } => ({
   version: 1,
   club: null,
   roster: [],
   season: null,
   matches: {},
   draft: null,
+  market: emptyMarket(),
   updatedAt: Date.now(),
 })
 
@@ -259,8 +266,29 @@ export const useStore = create<Store>()(
             season: data.season,
             matches: data.matches ?? {},
             draft: data.draft ?? null,
+            market: { ...emptyMarket(), ...(data.market ?? {}) },
             updatedAt: data.updatedAt ?? Date.now(),
           }),
+        setMarket: (patch) => touch({ market: { ...get().market, ...patch } }),
+        addMove: (m, addToRoster) => {
+          const id = uid()
+          let playerId = m.playerId
+          let roster = get().roster
+          if (addToRoster) {
+            playerId = uid()
+            roster = [...roster, { ...addToRoster, id: playerId }]
+          }
+          const mk = get().market
+          touch({ roster, market: { ...mk, moves: [...mk.moves, { ...m, id, playerId, at: Date.now() }] } })
+        },
+        removeMove: (id) => {
+          const mk = get().market
+          touch({ market: { ...mk, moves: mk.moves.filter((x) => x.id !== id) } })
+        },
+        toggleStep: (key) => {
+          const mk = get().market
+          touch({ market: { ...mk, steps: { ...mk.steps, [key]: !mk.steps[key] } } })
+        },
         resetAll: () => set({ ...initial() }),
       }
     },
@@ -282,7 +310,7 @@ export const useStore = create<Store>()(
 
 export function snapshot(): SaveData {
   const s = useStore.getState()
-  return { version: 1, club: s.club, roster: s.roster, season: s.season, matches: s.matches, draft: s.draft, updatedAt: s.updatedAt }
+  return { version: 1, club: s.club, roster: s.roster, season: s.season, matches: s.matches, draft: s.draft, market: s.market, updatedAt: s.updatedAt }
 }
 
 export type { MatchDraft, PlayerEvent }

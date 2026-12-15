@@ -63,6 +63,37 @@ export interface Season {
   lineup: (string | null)[]
 }
 
+export type Project = 'continuita' | 'rivoluzione' | 'nessuno'
+export type MarketPhase = 'asta' | 'draft' | 'riparazione'
+export type MoveKind = 'acquisto' | 'svincolo' | 'scambio' | 'clausola'
+
+export interface Move {
+  id: string
+  phase: MarketPhase
+  kind: MoveKind
+  name: string
+  role?: Role
+  slot?: Slot
+  prime?: boolean
+  /** milioni pagati (acquisti, clausole) */
+  price: number
+  /** per i calciatori aggiunti alla rosa dall'app */
+  playerId?: string
+  note?: string
+  at: number
+}
+
+export interface MarketState {
+  /** Presidenti al tavolo (1 = single player → Asta Draft) */
+  presidents: number
+  project: Project
+  moves: Move[]
+  /** Scarti ("skip") usati al Draft con Rivoluzione */
+  skipsUsed: number
+  /** Passi del percorso già spuntati */
+  steps: Record<string, boolean>
+}
+
 export interface SaveData {
   version: 1
   club: Club | null
@@ -70,5 +101,6 @@ export interface SaveData {
   season: Season | null
   matches: Record<string, MatchRecord>
   draft: MatchDraft | null
+  market?: MarketState
   updatedAt: number
 }

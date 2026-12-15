@@ -8,12 +8,14 @@ import Dashboard from './pages/Dashboard'
 import Rosa from './pages/Rosa'
 import Campionato from './pages/Campionato'
 import MatchDay from './pages/MatchDay'
+import Mercato from './pages/Mercato'
 import Impostazioni from './pages/Impostazioni'
 import Setup from './pages/Setup'
 
 const NAV = [
   { to: '/', label: 'Dashboard', icon: '🏟️', end: true },
   { to: '/rosa', label: 'Rosa', icon: '👕' },
+  { to: '/mercato', label: 'Mercato', icon: '💰' },
   { to: '/match', label: 'Match Day', icon: '🎲' },
   { to: '/campionato', label: 'Campionato', icon: '🏆' },
   { to: '/impostazioni', label: 'Impostazioni', icon: '⚙️' },
@@ -76,6 +78,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Dashboard />} />
           <Route path="/rosa" element={<Rosa />} />
+          <Route path="/mercato" element={<Mercato />} />
           <Route path="/match" element={<MatchDay />} />
           <Route path="/campionato" element={<Campionato />} />
           <Route path="/impostazioni" element={<Impostazioni />} />
@@ -84,13 +87,13 @@ export default function App() {
       </main>
 
       {/* Navigazione mobile */}
-      <nav className="safe-b fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-line bg-panel/95 backdrop-blur md:hidden">
+      <nav className="safe-b fixed inset-x-0 bottom-0 z-30 grid grid-cols-6 border-t border-line bg-panel/95 backdrop-blur md:hidden">
         {NAV.map((n) => (
           <NavLink
             key={n.to}
             to={n.to}
             end={n.end}
-            className={({ isActive }) => cx('flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11px] font-semibold', isActive ? 'text-club' : 'text-mute')}
+            className={({ isActive }) => cx('flex min-h-14 flex-col items-center justify-center gap-0.5 text-[10px] font-semibold', isActive ? 'text-club' : 'text-mute')}
           >
             <span className="text-lg leading-none" aria-hidden>
               {n.icon}
