@@ -219,7 +219,7 @@ function Movimenti({ phase, project, presidents }: { phase: MarketPhase; project
           ))}
         </ul>
       )}
-      <BuyModal open={buy} onClose={() => setBuy(false)} phase={phase} onSave={(v) => { addMove({ phase, kind: v.kind, name: v.name, role: v.role, slot: v.slot, prime: v.prime, price: v.price, note: v.note }, v.toRoster ? { name: v.name, role: v.role, slot: v.slot, prime: v.prime, fragile: false, icona: false, clause: v.clause } : undefined); setBuy(false) }} />
+      <BuyModal open={buy} onClose={() => setBuy(false)} phase={phase} onSave={(v) => { addMove({ phase, kind: v.kind, name: v.name, role: v.role, slot: v.slot, prime: v.prime, price: v.price, note: v.note }, v.toRoster ? { name: v.name, role: v.role, slot: v.slot, prime: v.prime, fragile: v.fragile, icona: v.icona, clause: v.clause } : undefined); setBuy(false) }} />
       <Modal open={sell} onClose={() => setSell(false)} title="Chi svincoli?">
         <div className="grid gap-1.5">
           {roster.length === 0 && <p className="text-sm text-mute">Rosa vuota.</p>}
@@ -244,10 +244,12 @@ function Movimenti({ phase, project, presidents }: { phase: MarketPhase; project
   )
 }
 
-function BuyModal({ open, onClose, phase, onSave }: { open: boolean; onClose: () => void; phase: MarketPhase; onSave: (v: { kind: MoveKind; name: string; role: Role; slot: Slot; prime: boolean; price: number; note?: string; toRoster: boolean; clause?: number }) => void }) {
+function BuyModal({ open, onClose, phase, onSave }: { open: boolean; onClose: () => void; phase: MarketPhase; onSave: (v: { kind: MoveKind; name: string; role: Role; slot: Slot; prime: boolean; price: number; note?: string; toRoster: boolean; clause?: number; fragile: boolean; icona: boolean }) => void }) {
   const [name, setName] = useState('')
   const [role, setRole] = useState<Role>('CC')
-  const [slot, setSlot] = useState<Slot>(3)
+  const [slot, setSlot] = useState<Slot | null>(null)
+  const [fragile, setFragile] = useState(false)
+  const [icona, setIcona] = useState(false)
   const [prime, setPrime] = useState(false)
   const [price, setPrice] = useState('')
   const [kind, setKind] = useState<MoveKind>('acquisto')
@@ -256,7 +258,7 @@ function BuyModal({ open, onClose, phase, onSave }: { open: boolean; onClose: ()
   const p = price === '' ? NaN : Number(price)
   // [DA CONFERMARE] Al Draft la scelta della carta non ha un prezzo scritto nel manuale: il prezzo è libero (anche 0).
   const minPrice = phase === 'asta' ? 1 : 0
-  const valid = name.trim().length > 0 && Number.isFinite(p) && p >= minPrice
+  const valid = slot !== null && name.trim().length > 0 && Number.isFinite(p) && p >= minPrice
   return (
     <Modal open={open} onClose={onClose} title="Nuovo acquisto">
       <div className="grid gap-3">
@@ -274,11 +276,22 @@ function BuyModal({ open, onClose, phase, onSave }: { open: boolean; onClose: ()
         </Field>
         <div className="flex items-end gap-3">
           <Field label="Slot">
-            <Segmented value={slot} onChange={(s) => { setSlot(s); if (s === 2) setPrime(false) }} options={[1, 2, 3].map((s) => ({ value: s as Slot, label: `${s}°` }))} />
+            <Segmented value={slot as Slot} onChange={(s) => { setSlot(s); if (s === 2) setPrime(false) }} options={[1, 2, 3].map((s) => ({ value: s as Slot, label: `${s}°` }))} />
           </Field>
           <label className={cx('flex min-h-11 items-center gap-2 text-sm', slot === 2 && 'opacity-40')}>
             <input type="checkbox" disabled={slot === 2} checked={prime} onChange={(e) => setPrime(e.target.checked)} className="size-5 accent-[var(--color-club)]" />
             PRIME ★
+          </label>
+        </div>
+        {slot === null && <p className="-mt-1 text-xs text-mute">Scegli lo slot: è la cifra bianca nel riquadro rosso della carta.</p>}
+        <div className="flex flex-wrap gap-x-5">
+          <label className="flex min-h-11 items-center gap-2 text-sm">
+            <input type="checkbox" checked={fragile} onChange={(e) => setFragile(e.target.checked)} className="size-5 accent-[var(--color-club)]" />
+            🩹 Fragilità fisica
+          </label>
+          <label className="flex min-h-11 items-center gap-2 text-sm">
+            <input type="checkbox" checked={icona} onChange={(e) => setIcona(e.target.checked)} className="size-5 accent-[var(--color-club)]" />
+            Icona
           </label>
         </div>
         <Field label="Tipo">
@@ -300,11 +313,14 @@ function BuyModal({ open, onClose, phase, onSave }: { open: boolean; onClose: ()
           variant="primary"
           disabled={!valid}
           onClick={() => {
-            onSave({ kind, name: name.trim(), role, slot, prime, price: p, toRoster, clause: clause ? Number(clause) : undefined })
+            onSave({ kind, name: name.trim(), role, slot: slot as Slot, prime, price: p, toRoster, clause: clause ? Number(clause) : undefined, fragile, icona })
             setName('')
             setPrice('')
             setClause('')
             setPrime(false)
+            setSlot(null)
+            setFragile(false)
+            setIcona(false)
             setKind('acquisto')
           }}
         >
