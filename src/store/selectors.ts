@@ -36,6 +36,11 @@ export function playerStats(data: Pick<SaveData, 'roster' | 'matches'>): PlayerS
   })
 }
 
+/** Calciatori che saltano la prossima partita (rosso nell'ultima giornata giocata). */
+export function suspendedIds(data: Pick<SaveData, 'roster' | 'matches'>): Set<string> {
+  return new Set(playerStats(data).filter((x) => x.saltaTurno).map((x) => x.player.id))
+}
+
 export function nextOwnFixture(fixtures: Fixture[]): Fixture | null {
   return fixtures.find((f) => !f.played && (f.home === OWN_ID || f.away === OWN_ID)) ?? null
 }

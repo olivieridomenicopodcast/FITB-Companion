@@ -181,3 +181,21 @@ describe('mercato', () => {
     expect(s.svincoli).toBe(1)
   })
 })
+
+describe('formazione automatica', () => {
+  it('non schiera i squalificati e li sostituisce col migliore disponibile', async () => {
+    const { bestLineup } = await import('../store/store')
+    const mk = (id: string, role: 'P' | 'DC' | 'DE' | 'CC' | 'CE' | 'SP' | 'PC', slot: 1 | 2 | 3): import('../store/types').Player => ({ id, name: id, role, slot, prime: false, fragile: false, icona: false })
+    const roster = [
+      mk('p1', 'P', 1), mk('p2', 'P', 3),
+      ...['d1', 'd2', 'd3', 'd4', 'd5'].map((id, i) => mk(id, i < 2 ? 'DC' : 'DE', i === 4 ? 3 : 1)),
+      ...['c1', 'c2', 'c3', 'c4', 'c5'].map((id, i) => mk(id, i < 2 ? 'CC' : 'CE', i === 4 ? 3 : 1)),
+      mk('a1', 'PC', 1), mk('a2', 'SP', 1), mk('a3', 'SP', 3),
+    ]
+    const base = bestLineup(roster, '442')
+    expect(base).toContain('p1')
+    const withoutP1 = bestLineup(roster, '442', base, new Set(['p1']))
+    expect(withoutP1).not.toContain('p1')
+    expect(withoutP1).toContain('p2')
+  })
+})

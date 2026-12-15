@@ -144,6 +144,13 @@ function Formazione() {
   const bench = roster.filter((p) => !inLineup.has(p.id))
   const statOf = new Map(stats.map((s) => [s.player.id, s]))
   const flag = (p: Player) => (statOf.get(p.id)?.saltaTurno ? 'rosso' : null)
+  const soglia = MODE_INFO[season.mode].gialliSqualifica
+  const yellow = (p: Player) => {
+    const n = statOf.get(p.id)?.gialli ?? 0
+    return n > 0 ? { n, alert: n >= soglia - 1 } : null
+  }
+  const ammoniti = roster.filter((p) => (statOf.get(p.id)?.gialli ?? 0) > 0).sort((a, b) => (statOf.get(b.id)?.gialli ?? 0) - (statOf.get(a.id)?.gialli ?? 0))
+  const squalificatiInCampo = views.filter((v) => v.player && statOf.get(v.player.id)?.saltaTurno)
   const outOfRole = views.filter((v) => v.outOfRole)
   const empty = views.filter((v) => !v.player)
   const pickingView = picking != null ? views[picking] : null
@@ -168,12 +175,30 @@ function Formazione() {
             </button>
           ))}
         </div>
-        <Pitch views={views} onPick={setPicking} flags={flag} />
+        <Pitch views={views} onPick={setPicking} flags={flag} gialli={yellow} />
         <div className="flex flex-wrap items-center gap-2">
           <Button onClick={autoLineup}>✨ Schiera i migliori</Button>
           {empty.length > 0 && <Chip tone="bad">{empty.length} posizioni vuote</Chip>}
           {outOfRole.length > 0 && <Chip tone="gold">{outOfRole.length} fuori ruolo</Chip>}
         </div>
+        {squalificatiInCampo.length > 0 && (
+          <Notice tone="warn">
+            🟥 Squalificati in formazione: {squalificatiInCampo.map((v) => v.player!.name).join(', ')}. Premi “Schiera i migliori” per sostituirli col migliore disponibile.
+          </Notice>
+        )}
+        {ammoniti.length > 0 && (
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="text-xs font-bold text-mute">Ammoniti</span>
+            {ammoniti.map((p) => {
+              const n = statOf.get(p.id)!.gialli
+              return (
+                <Chip key={p.id} tone={n >= soglia - 1 ? 'bad' : 'neutral'}>
+                  🟨 {p.name} {n}/{soglia}
+                </Chip>
+              )
+            })}
+          </div>
+        )}
         {outOfRole.length > 0 && <Notice tone="warn">Un calciatore fuori ruolo conta come 3° Slot del ruolo in cui gioca.</Notice>}
       </div>
 
@@ -188,6 +213,7 @@ function Formazione() {
                 <span className="grid size-8 place-items-center rounded-lg bg-panel2 text-xs font-bold">{p.role}</span>
                 <span className="min-w-0 flex-1 truncate">{p.name}</span>
                 <Chip>{slotLabel(p)}</Chip>
+                {(statOf.get(p.id)?.gialli ?? 0) > 0 && <Chip tone={(statOf.get(p.id)?.gialli ?? 0) >= soglia - 1 ? 'bad' : 'neutral'}>🟨 {statOf.get(p.id)?.gialli}/{soglia}</Chip>}
                 {statOf.get(p.id)?.saltaTurno && <span title="Squalificato">🟥</span>}
               </div>
             ))}

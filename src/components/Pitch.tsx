@@ -23,7 +23,7 @@ export function slotViews(moduloCode: string, lineup: (string | null)[], roster:
 
 const ROW_ORDER = ['ATT', 'CEN', 'DIF', 'POR'] as const
 
-export function Pitch({ views, onPick, flags }: { views: SlotView[]; onPick: (index: number) => void; flags?: (p: Player) => string | null }) {
+export function Pitch({ views, onPick, flags, gialli }: { views: SlotView[]; onPick: (index: number) => void; flags?: (p: Player) => string | null; gialli?: (p: Player) => { n: number; alert: boolean } | null }) {
   const rows = ROW_ORDER.map((r) => views.filter((v) => REPARTO[v.accepted[0] as Role] === r)).filter((r) => r.length)
   return (
     <div
@@ -56,6 +56,11 @@ export function Pitch({ views, onPick, flags }: { views: SlotView[]; onPick: (in
               >
                 {v.player ? (v.player.slot === 1 ? '1' : v.player.slot === 2 ? '2' : '3') + (v.player.prime ? '★' : '') : '+'}
                 {v.player && flags?.(v.player) && <span className="absolute -right-1 -top-1 grid size-4 place-items-center rounded-full bg-bad text-[10px] text-white">!</span>}
+                {v.player && gialli?.(v.player) && (
+                  <span className={cx('absolute -bottom-1 -right-2 rounded-md px-1 text-[10px] font-extrabold leading-4 text-black', gialli(v.player)!.alert ? 'bg-bad text-white' : 'bg-gold')}>
+                    🟨{gialli(v.player)!.n}
+                  </span>
+                )}
               </span>
               <span className="max-w-full truncate rounded bg-black/55 px-1.5 py-0.5 text-[11px] font-semibold leading-tight text-white">
                 {v.player ? surname(v.player.name) : v.accepted.join('/')}
